@@ -109,11 +109,8 @@ The two filters sit in the feedback path, and they only work while you record or
 between the original and the processed sound in that path; Feedback sets the overall amount.
 
 **Sample files.** TimeWarp reads AAC, ADPCM, AIFF, ALAC, CAF, FLAC, MKV, MP1, MP2, MP3, MP4, OGG, Vorbis, WAV and WebM.
-A file must be mono or stereo, and between 10 ms and 1 minute long.
-
-> [!NOTE] To check
-> Where to put the files: the plugin lists files of the types Audio Loops, Audio Recordings and Audio Tracks (its TTL).
-> My inference is that these are the folders of the same names in the device's file manager. Check on a unit.
+A file must be mono or stereo, and between 10 ms and 1 minute long. Put your files in the **Audio Loops**, **Audio
+Recordings** or **Audio Tracks** folder of the device's file manager: the Sample list shows the files from those three.
 
 ### MIDI controls
 
