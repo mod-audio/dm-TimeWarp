@@ -72,9 +72,15 @@ All the controls are on the panel. Every one of them can be assigned to the devi
 | 12 | Detune | −100 to 100 cents (0) | Fine pitch, in cents. |
 | 13 | Pitch | −24 to 24 semitones (0) | Pitch, in semitones. |
 
+**Straight playback or grains.** With Density fully counter-clockwise and Size fully clockwise, TimeWarp plays the whole
+buffer back with no overlap: you hear it straight. Move Density or Size away from there and you are in granular
+territory.
+
 > [!NOTE] To check
-> Density: Dave's PDF says "8 grains at a time" fully clockwise, but the plugin's range is now 1 to 16 (Dave raised it
-> on 2026-12-04, and his preset In The Clouds uses 12). This manual says 16. Confirm with Dave.
+> Density: Dave's PDF (updated 2026-12-05) still says "At full clockwise you will get 8 grains at a time", but the plugin
+> allows 1 to 16, and his presets In The Clouds (12) and Back To The Future (16) go above 8. His 12-12 forum post says
+> only "Allow a higher value for the density parameter". This manual says 16. Question for Dave: the PDF says 8, the
+> plugin allows 16, which is right?
 
 ### Buffer controls
 
@@ -192,16 +198,20 @@ TimeWarp's starting point, as a preset: a 250 ms delay (Delay mode) with Detune 
 
 **Glitchy or smooth.** Spray at 0 gives glitchy, digital sounds; turn it up for more random, diffuse textures.
 
-**Hold a moment.** Freeze, or Stretch at 0, holds the playback position; Scan still moves it. Assign Scan to an
-expression pedal or a knob to scrub through the buffer.
+**Hold a moment.** Freeze, or Stretch at 0, holds the playback position; Scan still moves it.
+
+**Add movement with CV.** Modulate different controls with CV signals to create more movement, as Dave suggests.
+
+**Play the pitch with your feet.** Dave made his sequencer plugin, dm-Seq, to control TimeWarp's pitch with
+footswitches: try the two together.
+
+**Always find 0.** When you assign a knob to Pitch or Stretch, set 0 as the minimum or the maximum of its range. You lose
+part of the knob's range, but you can always reach 0.
 
 **Overdub straight away.** In Looper mode, stop your first recording with Play / Stop (if it was off) instead of
 Record / Dub: Record / Dub stays on and you are already overdubbing.
 
 **Shape the repeats.** Highpass and Lowpass only act on what is fed back, and only while you record or overdub.
-
-> [!NOTE] To check
-> "Assign Scan to an expression pedal or a knob" is my suggestion, not Dave's text. Keep it or drop it.
 
 ## 6. Questions & answers
 
@@ -222,6 +232,10 @@ Up to 8 at once: set Voices, and turn MIDI on.
 
 Mono or stereo files between 10 ms and 1 minute long, in AAC, ADPCM, AIFF, ALAC, CAF, FLAC, MKV, MP1, MP2, MP3, MP4,
 OGG, Vorbis, WAV or WebM. Set Sample Mode to Sampler first.
+
+### How long can the buffer be?
+
+About 1 minute. If a file is longer, the part beyond that limit is ignored.
 
 ### A preset sounds strange.
 
