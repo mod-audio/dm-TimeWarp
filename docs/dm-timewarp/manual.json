@@ -1,0 +1,35 @@
+{
+  "title": "TimeWarp",
+  "eyebrow": "Dave Mollen · Plugin manual",
+  "tagline": "A granular delay, looper & sampler built for sonic exploration.",
+  "subtitle": "Granular delay for MOD Dwarf, MOD Duo X and MOD Duo",
+  "badges": [
+    "Delay · Looper · Sampler",
+    "Stereo",
+    "8 MIDI voices",
+    "10 presets"
+  ],
+  "edition": "User manual · December 2026 edition",
+  "version": "1.2",
+  "hero": "../../lv2/dm-TimeWarp.lv2/modgui/screenshot-dm-timewarp.png",
+  "brand": "#1f2a33",
+  "brand2": "#0b1016",
+  "accent": "#0f8a90",
+  "accentDark": "#3fd9df",
+  "colors": [
+    "#3fd9df",
+    "#2b6cb0",
+    "#9b5de5",
+    "#ff6667"
+  ],
+  "links": [
+    {
+      "label": "Forum thread",
+      "url": "https://forum.mod.audio/t/new-plugin-dm-timewarp/12833"
+    },
+    {
+      "label": "Dave's repository",
+      "url": "https://github.com/davemollen/dm-TimeWarp"
+    }
+  ]
+}
