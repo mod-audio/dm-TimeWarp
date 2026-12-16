@@ -2,7 +2,7 @@
 
 **A granular delay, looper & sampler built for sonic exploration.** A plugin by Dave Mollen (DM Audio).
 
-For TimeWarp 1.2 · December 2026 edition
+For TimeWarp 1.3 · December 2026 edition
 
 ## 1. What TimeWarp does
 
@@ -67,7 +67,7 @@ All the controls are on the panel. Every one of them can be assigned to the devi
 | 7 | Freeze | off / on (off) | Holds the playback position where it is. Scan still moves it, but Stretch no longer advances it. |
 | 8 | Stretch | −2 to 2 (1) | Playback speed and direction through the buffer. 0 holds the position still, −1 plays in reverse, 2 at double speed. |
 | 9 | Size | 0 to 1 (1) | The length of each grain. Fully counter-clockwise: 10 ms, the shortest. Middle: 500 ms. Fully clockwise: the whole buffer. |
-| 10 | Density | 1 to 16 (1) | How many grains play at once. Fully counter-clockwise: one grain at a time. |
+| 10 | Density | 1 to 16 (1) | How many grains play at once. Fully counter-clockwise: one grain at a time. Fully clockwise: 16 grains at a time. |
 | 11 | Stereo | 0 to 1 (0) | How the grains spread. At 0 all grains are mono; at 1 each grain is panned hard left or right at random. |
 | 12 | Detune | −100 to 100 cents (0) | Fine pitch, in cents. |
 | 13 | Pitch | −24 to 24 semitones (0) | Pitch, in semitones. |
@@ -75,12 +75,6 @@ All the controls are on the panel. Every one of them can be assigned to the devi
 **Straight playback or grains.** With Density fully counter-clockwise and Size fully clockwise, TimeWarp plays the whole
 buffer back with no overlap: you hear it straight. Move Density or Size away from there and you are in granular
 territory.
-
-> [!NOTE] To check
-> Density: Dave's PDF (updated 2026-12-05) still says "At full clockwise you will get 8 grains at a time", but the plugin
-> allows 1 to 16, and his presets In The Clouds (12) and Back To The Future (16) go above 8. His 12-12 forum post says
-> only "Allow a higher value for the density parameter". This manual says 16. Question for Dave: the PDF says 8, the
-> plugin allows 16, which is right?
 
 ### Buffer controls
 
@@ -255,4 +249,4 @@ The buffer still holds what you played before. Stop recording, press Erase, then
 | Presets | 10 |
 | Licence | GPL-3.0 |
 | Source | [github.com/davemollen/dm-TimeWarp](https://github.com/davemollen/dm-TimeWarp) |
-| Plugin version | 1.2 |
+| Plugin version | 1.3 |
