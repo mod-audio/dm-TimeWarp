@@ -39,10 +39,6 @@ with up to 8 voices, turning any sound into a playable, multi-layered instrument
 **The one trick to learn:** the buffer keeps what you recorded until you erase it. **Erase before you load a preset**, or
 the new settings will play what is still in the buffer in unexpected ways.
 
-> [!NOTE] To check
-> Steps 3 to 5 follow Dave's control descriptions and his presets (Back In Time is Stretch −1, Stardust is Pitch 12),
-> not a test on a unit. Check them on a device before this manual goes online.
-
 ## 3. The controls
 
 All the controls are on the panel. Every one of them can be assigned to the device's actuators.
@@ -231,10 +227,6 @@ About 1 minute. If a file is longer, the part beyond that limit is ignored.
 ### A preset sounds strange.
 
 The buffer still holds what you played before. Stop recording, press Erase, then load the preset.
-
-> [!NOTE] To check
-> "Nothing comes out": the answer about Record / Dub in Delay mode is my inference from the presets (all the Delay-mode
-> presets that process what you play have Record / Dub on). Check on a unit.
 
 ## 7. Specifications
 
