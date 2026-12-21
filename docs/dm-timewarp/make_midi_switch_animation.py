@@ -11,8 +11,8 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 FPS = 20
-SCALE = 1.25
-CROP = (722, 27, 1076, 240)          # the MIDI controls, in panel pixels
+SCALE = 2.5
+CROP = (952, 34, 1039, 100)          # the MIDI switch and its label, in panel pixels
 SW = (966, 60, 1025, 91)            # the MIDI switch outline, in panel pixels
 KNOB_R = 10
 KNOB_OFF, KNOB_ON = 982, 1009
@@ -56,25 +56,27 @@ def frame(base, t):
         draw_switch(im, k)
     im = im.crop(CROP)
     im = im.resize((int(im.width * SCALE), int(im.height * SCALE)), Image.LANCZOS)
-    out = Image.new("RGBA", (im.width, im.height + 36), (20, 24, 41, 255))
-    out.alpha_composite(im, (0, 0))
+    ow = max(im.width, 280)
+    ox = (ow - im.width) // 2
+    out = Image.new("RGBA", (ow, im.height + 36), (20, 24, 41, 255))
+    out.alpha_composite(im, (ox, 0))
     # finger
-    tx = ((SW[0] + SW[2]) / 2 - CROP[0]) * SCALE
+    tx = ((SW[0] + SW[2]) / 2 - CROP[0]) * SCALE + ox
     ty = ((SW[1] + SW[3]) / 2 - CROP[1]) * SCALE
-    sx, sy = tx + 70 * SCALE, ty + 130 * SCALE
+    sx, sy = ox + im.width - 10, im.height - 6
     if t < 0.6:
         f = None
     elif t < 1.5:
         p = ease((t - 0.6) / 0.9)
-        f = (sx + (tx - sx) * p, sy + (ty - sy) * p, 13 * SCALE)
+        f = (sx + (tx - sx) * p, sy + (ty - sy) * p, 11 * SCALE)
     elif t < 1.9:
         press = math.sin((t - 1.5) / 0.4 * math.pi)
-        f = (tx, ty, (13 - 3 * press) * SCALE)
+        f = (tx, ty, (11 - 2.5 * press) * SCALE)
     elif t < 2.1:
-        f = (tx, ty, 13 * SCALE)
+        f = (tx, ty, 11 * SCALE)
     elif t < 2.9:
         p = ease((t - 2.1) / 0.8)
-        f = (tx + (sx - tx) * p, ty + (sy - ty) * p, 13 * SCALE)
+        f = (tx + (sx - tx) * p, ty + (sy - ty) * p, 11 * SCALE)
     else:
         f = None
     if f:
@@ -85,7 +87,7 @@ def frame(base, t):
         out.alpha_composite(ov)
     d = ImageDraw.Draw(out)
     fnt = ImageFont.truetype(FONT, 15, index=2)
-    label = "Tap MIDI to turn it on" if k < 1 else "MIDI on: MIDI notes now trigger the voices"
+    label = "Tap MIDI to turn it on" if k < 1 else "MIDI on: notes trigger the voices"
     d.text((out.width / 2, im.height + 18), label, font=fnt, fill=(230, 233, 247), anchor="mm")
     return out.convert("RGB")
 
