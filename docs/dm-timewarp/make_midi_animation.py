@@ -38,7 +38,7 @@ NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 EVENTS = [
     (60, 0.55, 0.6, 7.2),   # middle C: original pitch
     (67, 0.55, 2.2, 7.6),   # G: 7 semitones up
-    (72, 1.00, 3.8, 8.0),   # C an octave up, played hard: louder
+    (72, 1.00, 3.8, 8.0),   # C an octave up, high velocity: louder
 ]
 
 
@@ -108,7 +108,7 @@ def frame(t):
         d.rounded_rectangle((95, y - 9, 95 + 380, y + 9), 6, fill=PANEL)
         if on <= t < off:
             d.rounded_rectangle((95, y - 9, 95 + int(380 * vel), y + 9), 6, fill=VOICE_COLORS[i])
-        label = "hard" if vel > 0.8 else "medium"
+        label = "high" if vel > 0.8 else "medium"
         d.text((490, y), label if on <= t < off else "", font=F_SMALL, fill=MUTED, anchor="lm")
 
     # voices

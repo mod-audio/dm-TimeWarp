@@ -1,6 +1,6 @@
 # TimeWarp — User Manual
 
-**A granular delay, looper & sampler built for sonic exploration.** A plugin by Dave Mollen (DM Audio).
+**A granular delay, looper & sampler built for sonic exploration.** A plugin by DM Audio.
 
 For TimeWarp 1.3 · December 2026 edition
 
@@ -142,7 +142,7 @@ the pitch, velocity sets the volume, and the sustain pedal holds notes until you
 
 ## 4. Recipes: the presets
 
-TimeWarp comes with these presets, by Dave. **Before you load one, stop recording and press Erase**: a preset can change
+TimeWarp comes with these presets, by DM Audio. **Before you load one, stop recording and press Erase**: a preset can change
 what is in the buffer a lot.
 
 ### Ascension
@@ -207,7 +207,7 @@ TimeWarp's starting point, as a preset: a 250 ms delay (Delay mode) with Detune 
 > Before the release version of this manual: share a pedalboard that modulates TimeWarp with CV and link it here
 > (João, 2026-12-21).
 
-**Play the pitch with your feet.** Using the dm-Seq (another plugin from Dave), you can control TimeWarp's pitch with
+**Play the pitch with your feet.** Using the dm-Seq (another DM Audio plugin), you can control TimeWarp's pitch with
 footswitches: try the two together.
 
 > [!NOTE] To check
@@ -254,7 +254,7 @@ The buffer still holds what you played before. Stop recording, press Erase, then
 
 | Field | Value |
 | ----- | ----- |
-| Plugin | TimeWarp (dm-TimeWarp), by Dave Mollen (DM) |
+| Plugin | TimeWarp (dm-TimeWarp), by DM Audio |
 | Type | Granular delay, looper and sampler |
 | Audio | Stereo: 2 inputs, 2 outputs |
 | MIDI | 1 input (notes, velocity, pitch bend, sustain) |

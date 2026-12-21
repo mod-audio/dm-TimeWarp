@@ -1,6 +1,6 @@
 {
   "title": "TimeWarp",
-  "eyebrow": "Dave Mollen · Plugin manual",
+  "eyebrow": "DM Audio · Plugin manual",
   "tagline": "A granular delay, looper & sampler built for sonic exploration.",
   "subtitle": "Granular delay for MOD Dwarf, MOD Duo X and MOD Duo",
   "badges": [
@@ -28,7 +28,7 @@
       "url": "https://forum.mod.audio/t/new-plugin-dm-timewarp/12833"
     },
     {
-      "label": "Dave's repository",
+      "label": "Source code",
       "url": "https://github.com/davemollen/dm-TimeWarp"
     }
   ]
