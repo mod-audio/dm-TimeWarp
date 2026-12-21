@@ -43,6 +43,8 @@ the new settings will play what is still in the buffer in unexpected ways.
 
 All the controls are on the panel. Every one of them can be assigned to the device's actuators.
 
+![The whole panel, controls 1 to 25](images/dm-timewarp-controls-overview.webp)
+
 ### Switches
 
 ![Switches (1 to 4)](images/dm-timewarp-controls-switches.webp)
@@ -74,6 +76,8 @@ All the controls are on the panel. Every one of them can be assigned to the devi
 buffer back with no overlap: you hear it straight. Move Density or Size away from there and you are in granular
 territory.
 
+![Straight playback, then granular: Density up and Size down (illustration)](images/dm-timewarp-straight-vs-grains.webp)
+
 ### Buffer controls
 
 ![Buffer controls (14 to 19)](images/dm-timewarp-controls-buffer.webp)
@@ -100,28 +104,36 @@ You can record and overdub in each of these modes.
 The two filters sit in the feedback path, and they only work while you record or overdub. Recycle sets the balance
 between the original and the processed sound in that path; Feedback sets the overall amount.
 
+![The feedback path with Record / Dub on, then off (illustration)](images/dm-timewarp-feedback.webp)
+
 **Sample files.** TimeWarp reads AAC, ADPCM, AIFF, ALAC, CAF, FLAC, MKV, MP1, MP2, MP3, MP4, OGG, Vorbis, WAV and WebM.
 A file must be mono or stereo, and between 10 ms and 1 minute long. Put your files in the **Audio Loops**, **Audio
 Recordings** or **Audio Tracks** folder of the device's file manager: the Sample list shows the files from those three.
 
 ### MIDI controls
 
-![MIDI controls (20 to 23) and mix controls (24 and 25)](images/dm-timewarp-controls-midi-mix.webp)
+![MIDI controls (20 to 23)](images/dm-timewarp-controls-midi.webp)
 
 | # | Control | Range (default) | What it does |
 | ----- | ----- | ----- | ----- |
-| 20 | Attack | 0.1 to 15000 ms (1) | The amplitude envelope of each voice. |
-| 20 | Decay | 1 to 30000 ms (5) | |
-| 20 | Sustain | 0 to 1 (1) | |
-| 20 | Release | 1 to 30000 ms (5) | |
+| 20 | Attack | 0.1 to 15000 ms (1) | How long a voice takes to rise from silence to full level when a note starts. |
+| 20 | Decay | 1 to 30000 ms (5) | How long it then takes to fall from full level to the Sustain level. |
+| 20 | Sustain | 0 to 1 (1) | The level a voice holds for as long as the note is held. At 1 there is no decay. |
+| 20 | Release | 1 to 30000 ms (5) | How long a voice takes to fade to silence after the note is released. |
 | 21 | MIDI | off / on (off) | Turns MIDI control on. See below. |
 | 22 | Sync Position | off / on (off) | On: all voices share one playback position, and new notes follow the first active voice. Off: each voice has its own. |
 | 23 | Voices | 1 to 8 (1) | How many notes can sound at once. |
 
+![Turning MIDI on (illustration)](images/dm-timewarp-midi-switch.webp)
+
 **With MIDI on:** MIDI notes set the pitch and trigger the voices. Middle C plays the original pitch. Pitch bend bends
 the pitch, velocity sets the volume, and the sustain pedal holds notes until you release it.
 
+![MIDI on: three notes, three voices, each at its own pitch and following the envelope (illustration)](images/dm-timewarp-midi.webp)
+
 ### Mix controls
+
+![Mix controls (24 and 25)](images/dm-timewarp-controls-mix.webp)
 
 | # | Control | Range (default) | What it does |
 | ----- | ----- | ----- | ----- |
