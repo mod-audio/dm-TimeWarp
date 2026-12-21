@@ -45,7 +45,7 @@ All the controls are on the panel. Every one of them can be assigned to the devi
 
 ### Switches
 
-![Switches (1 to 4) and granular controls (5 to 13)](images/dm-timewarp-controls-switches-granular.webp)
+![Switches (1 to 4)](images/dm-timewarp-controls-switches.webp)
 
 | # | Control | What it does |
 | ----- | ----- | ----- |
@@ -55,6 +55,8 @@ All the controls are on the panel. Every one of them can be assigned to the devi
 | 4 | Erase | Clears the buffer. |
 
 ### Granular controls
+
+![Granular controls (5 to 13)](images/dm-timewarp-controls-granular.webp)
 
 | # | Control | Range (default) | What it does |
 | ----- | ----- | ----- | ----- |
