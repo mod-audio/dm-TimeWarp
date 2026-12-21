@@ -11,7 +11,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 FPS = 20
-SCALE = 2
+SCALE = 1.25
 CROP = (722, 27, 1076, 240)          # the MIDI controls, in panel pixels
 SW = (966, 60, 1025, 91)            # the MIDI switch outline, in panel pixels
 KNOB_R = 10
@@ -55,26 +55,26 @@ def frame(base, t):
     if k > 0:
         draw_switch(im, k)
     im = im.crop(CROP)
-    im = im.resize((im.width * SCALE, im.height * SCALE), Image.LANCZOS)
-    out = Image.new("RGBA", (im.width, im.height + 56), (20, 24, 41, 255))
+    im = im.resize((int(im.width * SCALE), int(im.height * SCALE)), Image.LANCZOS)
+    out = Image.new("RGBA", (im.width, im.height + 36), (20, 24, 41, 255))
     out.alpha_composite(im, (0, 0))
     # finger
     tx = ((SW[0] + SW[2]) / 2 - CROP[0]) * SCALE
     ty = ((SW[1] + SW[3]) / 2 - CROP[1]) * SCALE
-    sx, sy = tx + 140, ty + 260
+    sx, sy = tx + 70 * SCALE, ty + 130 * SCALE
     if t < 0.6:
         f = None
     elif t < 1.5:
         p = ease((t - 0.6) / 0.9)
-        f = (sx + (tx - sx) * p, sy + (ty - sy) * p, 26)
+        f = (sx + (tx - sx) * p, sy + (ty - sy) * p, 13 * SCALE)
     elif t < 1.9:
         press = math.sin((t - 1.5) / 0.4 * math.pi)
-        f = (tx, ty, 26 - 6 * press)
+        f = (tx, ty, (13 - 3 * press) * SCALE)
     elif t < 2.1:
-        f = (tx, ty, 26)
+        f = (tx, ty, 13 * SCALE)
     elif t < 2.9:
         p = ease((t - 2.1) / 0.8)
-        f = (tx + (sx - tx) * p, ty + (sy - ty) * p, 26)
+        f = (tx + (sx - tx) * p, ty + (sy - ty) * p, 13 * SCALE)
     else:
         f = None
     if f:
@@ -84,9 +84,9 @@ def frame(base, t):
         od.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 110), outline=(255, 255, 255, 200), width=2)
         out.alpha_composite(ov)
     d = ImageDraw.Draw(out)
-    fnt = ImageFont.truetype(FONT, 22, index=2)
+    fnt = ImageFont.truetype(FONT, 15, index=2)
     label = "Tap MIDI to turn it on" if k < 1 else "MIDI on: MIDI notes now trigger the voices"
-    d.text((out.width / 2, im.height + 28), label, font=fnt, fill=(230, 233, 247), anchor="mm")
+    d.text((out.width / 2, im.height + 18), label, font=fnt, fill=(230, 233, 247), anchor="mm")
     return out.convert("RGB")
 
 
@@ -96,8 +96,6 @@ def main():
     frames = [frame(base, i / FPS) for i in range(int(T_TOTAL * FPS))]
     ms = int(1000 / FPS)
     frames[0].save(out + ".webp", save_all=True, append_images=frames[1:], duration=ms, loop=0, quality=75, method=6)
-    pal = [f.convert("P", palette=Image.ADAPTIVE, colors=64) for f in frames[::2]]
-    pal[0].save(out + ".gif", save_all=True, append_images=pal[1:], duration=ms * 2, loop=0, optimize=True)
     if len(sys.argv) > 3:
         for s in (0.2, 1.2, 2.5):
             frame(base, s).save(f"{sys.argv[3]}-{s}.png")

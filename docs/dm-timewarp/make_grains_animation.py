@@ -4,7 +4,7 @@ Drawn, not recorded. What it shows follows Dave's code (mod-audio/dm-TimeWarp ma
 - straight when Density is 1 and Size is at its maximum (voices.rs: is_in_granular_mode = size < 1 || density > 1);
 - a new grain starts every grain_duration / density (grain_trigger.rs), so Density grains overlap;
 - each grain fades in and out (grain.rs get_grain_fade); at Density 1 the fades are short.
-usage: uv run --with pillow python make_grains_animation.py images/dm-timewarp-straight-vs-grains   (writes OUT_BASENAME.webp and OUT_BASENAME.gif)
+usage: uv run --with pillow python make_grains_animation.py images/dm-timewarp-straight-vs-grains   (writes the .webp)
 """
 import math
 import random
@@ -204,8 +204,6 @@ def main():
     frames = [frame(i / FPS).resize((960, 400), Image.LANCZOS) for i in range(int(T_TOTAL * FPS))]
     ms = int(1000 / FPS)
     frames[0].save(base + ".webp", save_all=True, append_images=frames[1:], duration=ms, loop=0, quality=72, method=6)
-    pal = [f.resize((720, 300), Image.LANCZOS).convert("P", palette=Image.ADAPTIVE, colors=48) for f in frames[::2]]
-    pal[0].save(base + ".gif", save_all=True, append_images=pal[1:], duration=ms * 2, loop=0, optimize=True)
     frame(2.0).save(base + "-still-straight.png")
     frame(T_STRAIGHT + T_TURN + 3.0).save(base + "-still-grains.png")
 

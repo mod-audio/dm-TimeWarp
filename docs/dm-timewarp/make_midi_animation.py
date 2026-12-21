@@ -151,8 +151,6 @@ def main():
     frames = [frame(i / FPS).resize((960, 400), Image.LANCZOS) for i in range(int(T_TOTAL * FPS))]
     ms = int(1000 / FPS)
     frames[0].save(base + ".webp", save_all=True, append_images=frames[1:], duration=ms, loop=0, quality=72, method=6)
-    pal = [f.resize((720, 300), Image.LANCZOS).convert("P", palette=Image.ADAPTIVE, colors=48) for f in frames[::2]]
-    pal[0].save(base + ".gif", save_all=True, append_images=pal[1:], duration=ms * 2, loop=0, optimize=True)
     if len(sys.argv) > 2:
         for s in (1.0, 4.5, 7.8):
             frame(s).save(f"{sys.argv[2]}-{s}.png")
