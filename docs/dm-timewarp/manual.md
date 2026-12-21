@@ -201,7 +201,11 @@ TimeWarp's starting point, as a preset: a 250 ms delay (Delay mode) with Detune 
 
 **Hold a moment.** Freeze, or Stretch at 0, holds the playback position; Scan still moves it.
 
-**Add movement with CV.** Modulate different controls with CV signals to create more movement, as Dave suggests.
+**Add movement with CV.** Modulate different controls with CV signals to create more movement.
+
+> [!NOTE] To check
+> Before the release version of this manual: share a pedalboard that modulates TimeWarp with CV and link it here
+> (João, 2026-12-21).
 
 **Play the pitch with your feet.** Dave made his sequencer plugin, dm-Seq, to control TimeWarp's pitch with
 footswitches: try the two together.
