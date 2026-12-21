@@ -207,8 +207,12 @@ TimeWarp's starting point, as a preset: a 250 ms delay (Delay mode) with Detune 
 > Before the release version of this manual: share a pedalboard that modulates TimeWarp with CV and link it here
 > (João, 2026-12-21).
 
-**Play the pitch with your feet.** Dave made his sequencer plugin, dm-Seq, to control TimeWarp's pitch with
+**Play the pitch with your feet.** Using the dm-Seq (another plugin from Dave), you can control TimeWarp's pitch with
 footswitches: try the two together.
+
+> [!NOTE] To check
+> Before the release version of this manual: share a pedalboard with dm-Seq controlling TimeWarp's pitch and link it
+> here (João, 2026-12-21).
 
 **Always find 0.** When you assign a knob to Pitch or Stretch, set 0 as the minimum or the maximum of its range. You lose
 part of the knob's range, but you can always reach 0.
